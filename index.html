@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wYMagicFiles - Archivos Disponibles</title>
+    <!-- Carga de Tailwind CSS CDN --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carga de la fuente Orbitron para el logo/título principal --><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos base para el degradado profesional negro y rojo */
+        .bg-red-gradient {
+            /* Degradado de negro profundo a rojo borgoña sutil */
+            background: linear-gradient(135deg, #0a0a0a 0%, #1e0707 50%, #0a0a0a 100%);
+        }
+        /* Estilo para los botones de descarga */
+        .download-btn {
+            background-color: #ef4444; /* Rojo primario */
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+            transition: all 0.3s ease;
+        }
+        .download-btn:hover {
+            background-color: #dc2626; /* Rojo más oscuro al pasar el ratón */
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(239, 68, 68, 0.7);
+        }
+        /* Animación de pulso para el botón destacado */
+        .animate-pulse-download {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        /* Estilo para la barra de progreso */
+        #progress-bar {
+            background-image: linear-gradient(to right, #ef4444, #f87171);
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+        }
+        /* Sombra especial para la tarjeta destacada */
+        .featured-shadow {
+            box-shadow: 0 0 40px rgba(239, 68, 68, 0.2);
+        }
+        /* Estilo para el logo usando la nueva fuente */
+        .logo-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+        /* Efecto de brillo para el icono del logo */
+        .logo-glow {
+            filter: drop-shadow(0 0 3px rgba(239, 68, 68, 0.8));
+        }
+        /* Estilos específicos para el botón de WhatsApp */
+        .whatsapp-button {
+            background-color: #25D366; /* Verde WhatsApp */
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        }
+        .whatsapp-button:hover {
+            background-color: #1DA851; /* Verde más oscuro */
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.7);
+        }
+    </style>
+    <script>
+        // Configuración de Tailwind para usar la fuente Inter y colores personalizados
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                'primary-red': '#ef4444',
+                'dark-black': '#050505',
+                'medium-gray': '#111111',
+              },
+              fontFamily: {
+                sans: ['Inter', 'sans-serif'],
+              },
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-dark-black text-gray-100 font-sans min-h-screen">
+
+    <!-- Modal de Descarga (Inicialmente oculto) --><div id="download-modal" class="hidden fixed inset-0 bg-dark-black bg-opacity-90 z-50 flex items-center justify-center p-4" onclick="closeModal(event)">
+        <div class="bg-medium-gray p-8 rounded-xl shadow-2xl w-full max-w-lg border-t-4 border-primary-red transform transition-all duration-300 scale-100" onclick="event.stopPropagation()">
+            <h2 id="modal-title" class="text-3xl font-bold mb-2 text-primary-red">Preparando la Transferencia...</h2>
+            <p id="modal-filename" class="text-gray-400 text-lg mb-4 font-light"></p>
+
+            <!-- Barra de Progreso (Mantener para consistencia visual) --><div class="w-full bg-gray-800 rounded-full h-3 mb-6">
+                <div id="progress-bar" class="h-3 rounded-full transition-all duration-500 ease-in-out" style="width: 0%"></div>
+            </div>
+            <p id="modal-message" class="text-gray-300 mb-6 font-semibold">Validando credenciales de seguridad...</p>
+            
+            <a id="download-link" href="#" download class="hidden w-full text-center py-3 bg-green-600 hover:bg-green-700 rounded-lg font-bold transition duration-200 text-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 inline-block mr-2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>
+                Iniciar Descarga
+            </a>
+
+            <button onclick="closeModal()" class="mt-4 w-full py-2 bg-gray-700 hover:bg-gray-600 rounded-lg font-semibold transition duration-200">
+                Cerrar Notificación
+            </button>
+        </div>
+    </div>
+    <!-- Fin Modal --><!-- Header / Navegación --><header class="py-6 bg-medium-gray border-b border-red-800 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <!-- Logo con fuente Orbitron, Dev Tag y Icono Innovador --><div>
+                <h1 class="text-4xl font-extrabold text-primary-red tracking-widest logo-font flex items-center">
+                    <!-- Icono de Carpeta/Archivo estilizado --><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8 mr-3 text-primary-red logo-glow">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 0 1-1.125-1.125V5.625a1.125 1.125 0 0 1 1.125-1.125h4.125a1.125 1.125 0 0 0 .75-1.88l1.5-1.5a1.125 1.125 0 0 1 .75-.375h9.75a1.125 1.125 0 0 1 1.125 1.125v13.5a1.125 1.125 0 0 1-1.125 1.125H3.375z" />
+                    </svg>
+                    wYMagicFiles
+                </h1>
+                <!-- Etiqueta del desarrollador --><p class="text-xs text-gray-500 logo-font -mt-1 ml-14">Dev: YettaZs</p>
+            </div>
+            
+            <!-- Navegación simple (solo archivos) --><nav class="hidden md:flex space-x-6 items-center">
+                <a href="#downloads" class="text-gray-300 font-medium hover:text-primary-red transition duration-200">Archivos</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Área de Archivos Disponibles --><section class="text-center py-10" id="downloads">
+            <h2 class="text-2xl sm:text-3xl font-extrabold mb-4 leading-none text-primary-red tracking-widest whitespace-nowrap">
+                ARCHIVOS DISPONIBLES
+            </h2>
+            <p class="text-xl text-gray-400 mb-12 max-w-3xl mx-auto">
+                Acceso a nuestros paquetes de software y documentación verificada. Descarga con seguridad y velocidad.
+            </p>
+
+            <!-- Contenedor de las Tarjetas de Archivos --><div id="file-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-left">
+                <!-- Las tarjetas se insertarán aquí por JavaScript --></div>
+        </section>
+
+        <!-- Sección de Canal de WhatsApp --><section class="text-center py-16 mt-12 bg-red-gradient rounded-xl shadow-2xl border border-primary-red/50">
+            <h3 class="text-3xl font-bold text-gray-100 mb-4">Mantente Conectado</h3>
+            <p class="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
+                Únete a nuestro canal de WhatsApp para recibir actualizaciones exclusivas, noticias y soporte directo.
+            </p>
+            <a href="https://whatsapp.com/channel/0029VaI1HDY2ZjCkgNUKXY3G" target="_blank" 
+               class="whatsapp-button inline-flex items-center text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300 hover:scale-105">
+                <!-- Icono de WhatsApp --><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="mr-3">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.6-3.83-1.6-5.931c0-6.627 5.373-12 12-12s12 5.373 12 12s-5.373 12-12 12c-1.936 0-3.829-.543-5.467-1.575l-6.068 1.602zm12-21c5.514 0 10 4.486 10 10s-4.486 10-10 10c-1.792 0-3.51-.476-5.029-1.385l-4.137 1.096l1.011-3.708c-.961-1.696-1.475-3.662-1.475-5.693c0-5.514 4.486-10 10-10zm-3.132 9.201c-.113-.046-.747-.372-.86-.411c-.113-.039-.193-.046-.275.046c-.081.092-.313.372-.38.452c-.068.081-.137.092-.25.046c-.113-.046-.482-.177-.916-.56c-.33-.301-.555-.67-.715-.947c-.159-.276-.018-.258.113-.389c.103-.113.228-.276.313-.419c.081-.137.108-.235.16-.313c.052-.081.026-.152-.013-.235c-.046-.092-.411-.986-.563-1.35c-.147-.356-.29-.309-.38-.313c-.086-.004-.185-.004-.275-.004c-.092 0-.235.035-.356.16c-.113.113-.434.42-.434 1.023c0 .604.444 1.181.507 1.261c.068.081.874 1.395 2.115 1.997c.294.14.525.22.709.281c.275.092.525.077.715.046c.205-.039.639-.263.73-.513c.092-.25.092-.462.064-.513c-.026-.052-.092-.108-.193-.152z"/>
+                </svg>
+                Únete al canal de WhatsApp
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Footer --><footer class="mt-20 py-8 bg-medium-gray border-t border-red-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500 flex justify-between items-center flex-wrap">
+            <p class="w-full md:w-auto mb-2 md:mb-0">&copy; 2024 wYMagicFiles. Todos los derechos reservados.</p>
+            
+            <!-- Enlace de Soporte al final --><a href="https://wa.me/message/K3NUVQUXNQGDL1" target="_blank" 
+               class="text-primary-red font-semibold hover:text-white transition duration-200 w-full md:w-auto">
+                Soporte
+            </a>
+            
+        </div>
+    </footer>
+
+    <!-- Script de Interactividad (Descarga simulada y real) --><script>
+        const downloadModal = document.getElementById('download-modal');
+        const progressBar = document.getElementById('progress-bar');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+        const downloadLink = document.getElementById('download-link');
+        const modalFilename = document.getElementById('modal-filename');
+        const fileContainer = document.getElementById('file-container');
+
+        // Datos de los archivos disponibles para descarga
+        const PRODUCT_DATA = [
+            {
+                id: 'usb-redirector',
+                name: 'USB Redirector',
+                description: 'Port USB Share',
+                version: 'v1.9.7',
+                size: '2.5 MB',
+                type: 'EXE',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-12 h-12 text-primary-red">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5M12 16.5l2.25-2.25M12 16.5l-2.25-2.25M12 16.5v-6" />
+                </svg>`, // Instalador
+                downloadUrl: 'https://drive.google.com/file/d/1UoxqexmxhEfR6v50D7eYdAQQfWh7pos-/view?usp=drivesdk',
+                featured: true // Destacar este producto
+            },
+            {
+                id: 'mtk-driver',
+                name: 'MTK Driver',
+                description: 'Drivers Para El Correcto Funcionamiento',
+                version: 'v5.23',
+                size: '9.5 MB',
+                type: 'ZIP',
+                // Icono de Procesador/Chip
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-12 h-12 text-primary-red">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5m7.5-1.5v1.5M10.875 3h.25M13.875 3h.25M9.75 5.25h.25M14.25 5.25h.25M9 19.5v1.5m6-1.5v1.5m-3.375 0h.25m3.375 0h.25M9.75 16.5h.25m4.25 0h.25M12 21.75V19.5" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V7.5M19.5 7.5h-15A1.5 1.5 0 0 0 3 9v6a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 15V9a1.5 1.5 0 0 0-1.5-1.5Z" />
+                </svg>`, 
+                downloadUrl: 'https://drive.google.com/file/d/1APkplZj1AoxaLY_w020Jiu_l5zum2EOK/view?usp=drivesdk',
+                featured: false
+            },
+            {
+                id: 'virtual-here',
+                name: 'Virtual Here',
+                description: 'Con esté Virtual Here Modificado Podrás Remotear Sigma - Octoplus y EFT Pro Sin Riesgo De BAM',
+                version: 'v2.3',
+                size: '23 MB',
+                type: 'RAR',
+                password: 'wy7811',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-12 h-12 text-primary-red">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>`, // Icono de Red/Servidor/Virtualización
+                downloadUrl: 'https://drive.google.com/file/d/1i5wji3FNQF_SF70WMR7eqqf7Mnidn1ZR/view?usp=drivesdk',
+                featured: false
+            },
+            {
+                id: 'wy-magic-rsa',
+                name: 'wYMagicRSA',
+                description: 'RSA Para Dispositivos Xiaomi',
+                version: 'v1.0',
+                size: '40 MB',
+                type: 'APK',
+                // Icono de Llave/Seguridad (RSA)
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-12 h-12 text-primary-red">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.99c-.279.102-.55.21-.81.319l-.738.384c-.077.043-.147.166-.147.271v3.177a3 3 0 0 1-3 3 3 3 0 0 1-3-3v-3.177c0-.105-.07-.228-.147-.271l-.738-.384c-.26-.11-.531-.218-.81-.319A6 6 0 1 1 21 8.25Z" />
+                </svg>`, 
+                downloadUrl: 'https://www.mediafire.com/file/r309i8wie6usp1s/wYMagicRSA_Xiaomi.apk/file',
+                featured: false
+            }
+        ];
+
+        // --- FUNCIONES DE RENDERIZADO Y CONTROL ---
+
+        /**
+         * Renderiza las tarjetas de descarga en el contenedor.
+         */
+        function renderDownloadCards() {
+            fileContainer.innerHTML = PRODUCT_DATA.map(product => `
+                <div class="p-8 rounded-xl bg-medium-gray shadow-lg border border-gray-800 transition duration-300 hover:border-primary-red ${product.featured ? 'featured-shadow scale-[1.03] border-primary-red' : ''}">
+                    <div class="flex items-center space-x-4 mb-4">
+                        ${product.icon}
+                        <div>
+                            <h4 class="text-2xl font-bold text-gray-100">${product.name}</h4>
+                            <div class="text-sm font-light text-gray-500 mt-1">
+                                <span class="text-primary-red font-semibold">${product.type}</span> | ${product.size} | ${product.version}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-400 mb-4 mt-4 border-l-2 border-red-700 pl-4">${product.description}</p>
+                    
+                    <!-- Mostrar Contraseña si existe -->${product.password ? 
+                        `<div class="text-xs font-mono bg-gray-900 text-yellow-400 p-2 rounded-lg mb-6 shadow-inner border border-yellow-700/50">
+                            Contraseña: <span class="font-bold">${product.password}</span>
+                        </div>` : ''
+                    }
+
+                    <button onclick="startDownload('${product.id}')" 
+                            class="download-btn w-full text-white font-bold py-3 rounded-lg text-lg transition duration-300 ${product.featured ? 'animate-pulse-download' : ''}">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 inline-block mr-2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                        </svg>
+                        Descarga
+                    </button>
+                </div>
+            `).join('');
+        }
+        
+        /**
+         * Inicia la redirección directa para los archivos de descarga.
+         * @param {string} productId - ID del producto a descargar.
+         */
+        function startDownload(productId) {
+            const product = PRODUCT_DATA.find(p => p.id === productId);
+            if (!product) {
+                console.error("Producto no encontrado:", productId);
+                return;
+            }
+
+            // Abrir el enlace de descarga en una nueva pestaña
+            window.open(product.downloadUrl, '_blank');
+            
+            // 1. Configurar y Mostrar Modal de Notificación
+            downloadModal.classList.remove('hidden');
+            progressBar.style.width = '100%'; 
+            downloadLink.classList.add('hidden'); // Ocultar el botón de "Iniciar Descarga" final
+            
+            // Determinar la plataforma de descarga para el título
+            const isMediaFire = product.downloadUrl.includes('mediafire.com');
+            const platformName = isMediaFire ? 'MediaFire' : 'Google Drive';
+
+            modalTitle.innerText = `¡Redireccionando a ${platformName}!`;
+            modalFilename.innerText = `Archivo: ${product.name} (${product.size})`;
+
+            // Mensaje específico para archivos con contraseña
+            if (product.password) {
+                modalMessage.innerHTML = `
+                    Se ha abierto una nueva ventana para iniciar la transferencia.
+                    <br><br>
+                    <span class="text-primary-red font-bold">¡IMPORTANTE!</span> La contraseña para descomprimir es: 
+                    <span class="font-mono bg-gray-700 p-1 rounded text-yellow-400">${product.password}</span>
+                `;
+            } else {
+                 modalMessage.innerText = `Se ha abierto una nueva ventana para iniciar la transferencia en ${platformName}. Por favor, revísela.`;
+            }
+            
+            // Ocultar el modal automáticamente después de 6 segundos
+            setTimeout(() => {
+                closeModal();
+            }, 6000); 
+        }
+
+        /**
+         * Cierra el modal de descarga.
+         */
+        function closeModal(event) {
+            // Cierra si el clic es fuera del modal o si se llama sin evento
+            if (event && event.target !== downloadModal) return; 
+            downloadModal.classList.add('hidden');
+        }
+
+        // Listener para cerrar con la tecla ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && !downloadModal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // Inicia el renderizado de las tarjetas al cargar la página
+        window.onload = renderDownloadCards;
+    </script>
+</body>
+</html>
